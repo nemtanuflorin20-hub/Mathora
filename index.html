@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATHORA</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+    }
+    header {
+      padding: 25px 18px;
+      background: #17243a;
+      text-align: center;
+    }
+    header h1 {
+      color: #62d6ff;
+      font-size: 34px;
+      margin: 5px;
+    }
+    header p { color: #bdc9dc; }
+    main {
+      max-width: 700px;
+      margin: auto;
+      padding: 20px;
+    }
+    h2 { color: #62d6ff; }
+    .card {
+      background: #1c2a40;
+      padding: 20px;
+      margin: 16px 0;
+      border-radius: 15px;
+    }
+    button {
+      background: #28a9df;
+      color: #071523;
+      border: 0;
+      padding: 13px 18px;
+      border-radius: 9px;
+      font-size: 16px;
+      font-weight: bold;
+      margin: 5px;
+      cursor: pointer;
+    }
+    button:hover { background: #62d6ff; }
+    select {
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      width: 100%;
+    }
+    #lesson { line-height: 1.7; }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #aab8ca;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>MATHORA</h1>
+  <p>Matematica devine mai ușoară!</p>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Bine ai venit!</h2>
+    <p>Învață matematica pas cu pas, în ritmul tău.</p>
+    <p>Toate lecțiile vor fi gratuite.</p>
+  </div>
+
+  <div class="card">
+    <h2>Alege clasa</h2>
+    <select id="grade" onchange="changeGrade()">
+      <option value="">Selectează clasa</option>
+      <option value="V">Clasa a V-a</option>
+      <option value="VI">Clasa a VI-a</option>
+      <option value="VII">Clasa a VII-a</option>
+      <option value="VIII">Clasa a VIII-a</option>
+      <option value="IX">Clasa a IX-a</option>
+      <option value="X">Clasa a X-a</option>
+      <option value="XI">Clasa a XI-a</option>
+      <option value="XII">Clasa a XII-a</option>
+    </select>
+    <p id="gradeMessage">Alege clasa pentru a începe.</p>
+  </div>
+
+  <div class="card">
+    <h2>Prima lecție: Radicali</h2>
+    <div id="lesson">
+      Radicalul este operația inversă ridicării la pătrat.<br><br>
+      De exemplu: √25 = 5, deoarece 5 × 5 = 25.
+    </div>
+    <button onclick="showExample()">Arată un exemplu</button>
+  </div>
+
+  <div class="card">
+    <h2>Verifică ce ai învățat!</h2>
+    <p>Cât este √36?</p>
+    <button onclick="answer(4)">4</button>
+    <button onclick="answer(6)">6</button>
+    <button onclick="answer(8)">8</button>
+    <p id="result"></p>
+  </div>
+</main>
+
+<footer>
+  MATHORA © 2026 — Educație gratuită pentru toți.
+</footer>
+
+<script>
+  function changeGrade() {
+    const grade = document.getElementById("grade").value;
+    const message = document.getElementById("gradeMessage");
+
+    if (!grade) {
+      message.textContent = "Alege clasa pentru a începe.";
+    } else {
+      message.textContent = "Ai ales clasa " + grade +
+        ". Vom adăuga lecții pentru această clasă!";
+    }
+  }
+
+  function showExample() {
+    document.getElementById("lesson").innerHTML =
+      "√49 = 7, deoarece 7 × 7 = 49.<br><br>" +
+      "√64 = 8, deoarece 8 × 8 = 64.<br><br>" +
+      "Ține minte: numărul de sub radical trebuie să fie " +
+      "rezultatul înmulțirii unui număr cu el însuși.";
+  }
+
+  function answer(value) {
+    const result = document.getElementById("result");
+
+    if (value === 6) {
+      result.textContent = "Corect! Bravo! 🎉";
+    } else {
+      result.textContent = "Mai încearcă! Nu renunța! 💪";
+    }
+  }
+</script>
+
+</body>
+</html>
